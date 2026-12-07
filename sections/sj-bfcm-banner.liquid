@@ -3,13 +3,20 @@
   no text baked in: the headline, offer and buttons are live text so they stay sharp and editable at every size.
   Phones get a portrait 4:5 image with the text over the top half; tablets and desktops get a 21:9 image with the
   text on the left. The offer line stays hidden until it is filled in (the Black Friday offer is not set yet).
+  Christmas (Off Leesh, Dec 2026): "Background art" picks the Black Friday or Christmas images (sj-xmas-*.webp,
+  same sizes, ~/Downloads/SJ Sports Christmas Banner). On screens wider than 1464px the dark fade now spans the
+  whole banner instead of ending in a hard edge, and the art sits a little lower so the bails are not cut off.
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
-  assign d1 = 'sj-bfcm-desk-1440.webp' | asset_url
-  assign d2 = 'sj-bfcm-desk-2400.webp' | asset_url
-  assign p1 = 'sj-bfcm-phone-720.webp' | asset_url
-  assign p2 = 'sj-bfcm-phone-1080.webp' | asset_url
+  assign art = 'sj-bfcm'
+  if s.art == 'xmas'
+    assign art = 'sj-xmas'
+  endif
+  assign d1 = art | append: '-desk-1440.webp' | asset_url
+  assign d2 = art | append: '-desk-2400.webp' | asset_url
+  assign p1 = art | append: '-phone-720.webp' | asset_url
+  assign p2 = art | append: '-phone-1080.webp' | asset_url
 -%}
 <section class="sjbf" aria-labelledby="sjbf-h-{{ section.id }}">
   <picture class="sjbf-art">
@@ -57,8 +64,9 @@
     .sjbf-in{padding:44px 32px;min-height:clamp(340px,40vw,560px);justify-content:center}
     .sjbf-h{font-size:clamp(56px,6.4vw,96px)!important;max-width:12ch}
     .sjbf-offer{font-size:clamp(40px,4.4vw,64px)}
-    .sjbf-in{background:linear-gradient(90deg,rgba(6,25,43,.55) 0,rgba(6,25,43,0) 55%)}
+    .sjbf-art::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,25,43,.55) 0,rgba(6,25,43,0) 55%)}
   }
+  @media (min-width:2000px){ .sjbf-art img{object-position:right 30%} }
   @media (min-width:1025px){ .sjbf-in{padding:56px 32px} .sjbf-usp,.sjbf-fine{max-width:none} }
   @media (prefers-reduced-motion:reduce){.sjbf *{transition:none!important}}
 </style>
@@ -68,6 +76,7 @@
   "name": "SJ Black Friday banner",
   "class": "sjbf-section",
   "settings": [
+    { "type": "select", "id": "art", "label": "Background art", "default": "bfcm", "options": [{ "value": "bfcm", "label": "Black Friday" }, { "value": "xmas", "label": "Christmas" }] },
     { "type": "text", "id": "eyebrow", "label": "Small line above", "default": "SJ Sports, Woolloongabba" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Black Friday" },
     { "type": "text", "id": "heading_2", "label": "Heading, second line (pink)", "default": "is on" },

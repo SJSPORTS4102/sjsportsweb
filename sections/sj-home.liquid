@@ -39,7 +39,7 @@
   {%- if deals != blank and deals.products_count > 0 -%}
   <section class="blk first sjh-deals" aria-labelledby="sjh-deals-h">
     <div class="wrap">
-      <div class="head-row"><div><p class="eyebrow">{{ s.deals_eyebrow }}</p><h2 class="h2" id="sjh-deals-h">{{ s.deals_title }} <span class="hl">{{ s.deals_hl }}</span></h2></div><a class="more" href="{{ deals.url }}?sort_by=best-selling">See all deals<svg class="i"><use href="#sjh-arrow"/></svg></a></div>
+      <div class="head-row"><div><p class="eyebrow">{{ s.deals_eyebrow }}</p><h2 class="h2" id="sjh-deals-h">{{ s.deals_title }} <span class="hl">{{ s.deals_hl }}</span></h2></div><a class="more" href="{{ deals.url }}?sort_by=best-selling">{{ s.deals_more | default: 'See all deals' }}<svg class="i"><use href="#sjh-arrow"/></svg></a></div>
       <ul class="sjh-grid sjh-rail" role="list"{% if deals.default_sort_by != 'best-selling' %} data-sjh-swap="{{ deals.handle }}"{% endif %}>
         {%- assign shown = 0 -%}
         {%- for p in deals.products limit: 24 -%}
@@ -227,6 +227,7 @@
     { "type": "text", "id": "deals_eyebrow", "label": "Deals small line", "default": "Best sellers in the sale" },
     { "type": "text", "id": "deals_title", "label": "Deals heading", "default": "Black Friday" },
     { "type": "text", "id": "deals_hl", "label": "Deals heading, pink word", "default": "deals" },
+    { "type": "text", "id": "deals_more", "label": "Deals link text", "default": "See all deals" },
     { "type": "video", "id": "prep_video", "label": "Bat prep video", "info": "Replaces the photo once the store shoot is edited." }
   ]
 }
