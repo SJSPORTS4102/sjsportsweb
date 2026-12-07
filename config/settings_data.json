@@ -3178,7 +3178,7 @@
           "sjn_11"
         ],
         "settings": {
-          "sale_on": true,
+          "sale_on": false,
           "sale_title": "Christmas",
           "sale_url": "/collections/christmas-cricket-gifts",
           "sale_icon": "gift",
@@ -3192,7 +3192,7 @@
             "type": "links",
             "settings": {
               "title": "Shop",
-              "links": "Cricket bats|/collections/cricket-bat?sort_by=best-selling\nBatting gloves|/collections/cricket-batting-gloves?sort_by=best-selling\nBatting pads|/collections/cricket-batting-pads?sort_by=best-selling\nHelmets|/collections/cricket-helmets?sort_by=best-selling\nBowling machines|/search?q=bowling+machine&type=product\nJunior gear|/collections/junior-cricket-super-deals?sort_by=best-selling\nChristmas gifts|/collections/christmas-cricket-gifts"
+              "links": "Cricket bats|/collections/cricket-bat?sort_by=best-selling\nBatting gloves|/collections/cricket-batting-gloves?sort_by=best-selling\nBatting pads|/collections/cricket-batting-pads?sort_by=best-selling\nHelmets|/collections/cricket-helmets?sort_by=best-selling\nBowling machines|/search?q=bowling+machine&type=product\nJunior gear|/collections/junior-cricket-super-deals?sort_by=best-selling"
             }
           },
           "sjf_2": {
@@ -3216,7 +3216,7 @@
           "sjf_3"
         ],
         "settings": {
-          "news_kicker": "Christmas deals first",
+          "news_kicker": "Deals and new gear first",
           "news_heading": "Get the deals before anyone else",
           "news_text": "New stock, sale dates and bat drops, straight to your inbox."
         }

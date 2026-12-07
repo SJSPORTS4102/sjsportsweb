@@ -146,6 +146,7 @@
     </div>
   </section>
 
+  {%- if s.gifts_on -%}
   <section class="blk gift3" aria-labelledby="sjh-gift-h">
     <div class="wrap grid">
       <div class="copy">
@@ -173,6 +174,8 @@
       </div>
     </div>
   </section>
+
+  {%- endif -%}
 
   <section class="blk proof" aria-labelledby="sjh-proof-h">
     <div class="wrap">
@@ -228,6 +231,7 @@
     { "type": "text", "id": "deals_title", "label": "Deals heading", "default": "Black Friday" },
     { "type": "text", "id": "deals_hl", "label": "Deals heading, pink word", "default": "deals" },
     { "type": "text", "id": "deals_more", "label": "Deals link text", "default": "See all deals" },
+    { "type": "checkbox", "id": "gifts_on", "label": "Show the Christmas gifts block", "default": true, "info": "Untick after Christmas." },
     { "type": "video", "id": "prep_video", "label": "Bat prep video", "info": "Replaces the photo once the store shoot is edited." }
   ]
 }

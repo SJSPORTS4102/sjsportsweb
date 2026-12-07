@@ -178,6 +178,7 @@
         },
         "642d0159-537a-4a9a-8155-8182b460a73b": {
           "type": "custom_button",
+          "disabled": true,
           "settings": {
             "button_text": "START SHOPPING",
             "button_link": "shopify://collections/eofy-sale",
@@ -577,14 +578,13 @@
         "layout": "t4s-container-fluid",
         "cl_bg": "",
         "cl_bg_gradient": "",
-        "mg": ",,50px,",
+        "mg": ",,0,",
         "pd": "",
-        "mg_tb": ",,30px,",
+        "mg_tb": ",,0,",
         "pd_tb": "",
-        "mg_mb": ",,30px,",
+        "mg_mb": ",,0,",
         "pd_mb": ""
-      },
-      "disabled": true
+      }
     },
     "3a014e44-1045-444e-9cd0-7113d3526f91": {
       "type": "custom-html",
@@ -2149,6 +2149,7 @@
     },
     "sj_bfcm": {
       "type": "sj-bfcm-banner",
+      "disabled": true,
       "settings": {
         "eyebrow": "SJ Sports, Woolloongabba",
         "art": "xmas",
@@ -2165,7 +2166,8 @@
     "sj_home": {
       "type": "sj-home",
       "settings": {
-        "deals": "christmas-cricket-gifts",
+        "deals": "",
+        "gifts_on": false,
         "deals_eyebrow": "Best sellers, in stock now",
         "deals_title": "Christmas",
         "deals_hl": "gift ideas",
@@ -2174,9 +2176,9 @@
     }
   },
   "order": [
+    "1646028739ae283905",
     "sj_bfcm",
     "sj_home",
-    "1646028739ae283905",
     "3a014e44-1045-444e-9cd0-7113d3526f91",
     "ab2b7cd8-cdbc-4551-a052-a6ddfa8a65e5",
     "056e1e2c-7e40-4d84-8ccb-5cc07b24f3bc",
