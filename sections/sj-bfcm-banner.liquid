@@ -3,6 +3,8 @@
   no text baked in: the headline, offer and buttons are live text so they stay sharp and editable at every size.
   Phones get a portrait 4:5 image with the text over the top half; tablets and desktops get a 21:9 image with the
   text on the left. The offer line stays hidden until it is filled in (the Black Friday offer is not set yet).
+  Small print can switch itself off after a date ("Hide the small print after"), used for the
+  Christmas shipping cut-off (17 Dec 2026).
   Christmas (Off Leesh, Dec 2026): "Background art" picks the Black Friday or Christmas images (sj-xmas-*.webp,
   same sizes, ~/Downloads/SJ Sports Christmas Banner). On screens wider than 1464px the dark fade now spans the
   whole banner instead of ending in a hard edge, and the art sits a little lower so the bails are not cut off.
@@ -34,7 +36,20 @@
       {%- if s.btn1_label != blank -%}<a class="sjbf-b1" href="{{ s.btn1_url | default: '/collections/black-friday-sale' }}">{{ s.btn1_label }}</a>{%- endif -%}
       {%- if s.btn2_label != blank -%}<a class="sjbf-b2" href="{{ s.btn2_url | default: '/collections/cricket-bat?sort_by=best-selling' }}">{{ s.btn2_label }}</a>{%- endif -%}
     </div>
-    {%- if s.fine != blank -%}<p class="sjbf-fine">{{ s.fine }}</p>{%- endif -%}
+    {%- liquid
+      assign show_fine = false
+      if s.fine != blank
+        assign show_fine = true
+        if s.fine_until != blank
+          assign today_n = 'now' | date: '%Y%m%d' | plus: 0
+          assign until_n = s.fine_until | date: '%Y%m%d' | plus: 0
+          if until_n > 20000000 and today_n > until_n
+            assign show_fine = false
+          endif
+        endif
+      endif
+    -%}
+    {%- if show_fine -%}<p class="sjbf-fine"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>{%- assign fp = s.fine | split: ': ' -%}<span>{% if fp.size == 2 %}<small>{{ fp[0] }}<i>:</i></small> <b>{{ fp[1] }}</b>{% else %}{{ s.fine }}{% endif %}</span></p>{%- endif -%}
   </div>
 </section>
 <style>
@@ -56,7 +71,17 @@
   .sjbf-b2{border:2px solid rgba(255,255,255,.85);color:#fff!important}
   .sjbf-b2:hover{background:rgba(255,255,255,.12)}
   .sjbf-cta a:focus-visible{outline:3px solid #FFC72C;outline-offset:3px}
-  .sjbf-fine{margin:4px 0 0;font-size:12.5px;color:#AFC1D3;max-width:52ch}
+  .sjbf-fine{margin:6px 0 0;display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border-radius:8px;background:rgba(6,25,43,.78);border:1px solid rgba(255,255,255,.16);font-size:14px;font-weight:600;line-height:1.35;color:#fff;max-width:100%}
+  .sjbf-fine svg{flex:none;color:#FFC72C}
+  .sjbf-fine small{font-size:inherit;font-weight:600}
+  .sjbf-fine b{font-weight:700}
+  .sjbf-fine i{font-style:normal}
+  @media (max-width:767px){
+    .sjbf-fine small,.sjbf-fine b{display:block}
+    .sjbf-fine small{font-size:12.5px;color:#C9D6E3}
+    .sjbf-fine small i{display:none}
+    .sjbf-fine b{font-size:15px}
+  }
   @media (min-width:768px){
     .sjbf-usp li:nth-child(3){display:flex}
     .sjbf-usp,.sjbf-fine{max-width:56%}
@@ -85,7 +110,8 @@
     { "type": "url", "id": "btn1_url", "label": "Main button link" },
     { "type": "text", "id": "btn2_label", "label": "Second button", "default": "Shop bats" },
     { "type": "url", "id": "btn2_url", "label": "Second button link" },
-    { "type": "text", "id": "fine", "label": "Small print" }
+    { "type": "text", "id": "fine", "label": "Small print" },
+    { "type": "text", "id": "fine_until", "label": "Hide the small print after", "info": "A date like 2026-12-17 (shop time). The small print disappears the day after. Leave empty to always show it." }
   ],
   "presets": [{ "name": "SJ Black Friday banner" }]
 }
