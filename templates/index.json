@@ -2159,7 +2159,8 @@
         "btn1_url": "shopify://collections/christmas-cricket-gifts",
         "btn2_label": "Shop Christmas gifts",
         "btn2_url": "shopify://collections/christmas-cricket-gifts",
-        "fine": ""
+        "fine": "Christmas shipping cut-off: Thursday 17 December",
+        "fine_until": "2026-12-17"
       }
     },
     "sj_home": {
